@@ -1,0 +1,1281 @@
+{
+  "name": "Memroos glossary",
+  "source": "https://memroos.com/docs/glossary",
+  "term_count": 93,
+  "spelling_note": "The live page spells the product Memroos. This copy keeps that spelling and does not rewrite it.",
+  "terms": [
+    {
+      "term": "A2A",
+      "expansion": "Agent-to-Agent",
+      "group": "Protocols",
+      "anchor": "a2a",
+      "url": "https://memroos.com/docs/glossary#a2a",
+      "definition": "The agent interoperability protocol Memroos brokers: agent cards, JSON-RPC endpoints, task lifecycle routes, streaming task updates, and outbound delegation.",
+      "note": "Use A2A when a framework can publish or consume an agent card and task lifecycle. Use the REST shim when it cannot yet.",
+      "see_also": [
+        "Agent card",
+        "REST shim",
+        "Task lifecycle",
+        "SSE"
+      ]
+    },
+    {
+      "term": "Agent",
+      "expansion": "",
+      "group": "Agents",
+      "anchor": "agent",
+      "url": "https://memroos.com/docs/glossary#agent",
+      "definition": "An accountable actor — human or automated — that can be registered, credentialed, given work, and held to an audit trail.",
+      "note": "Accountability is the operative word: an unregistered process is not an agent in Memroos terms, because nothing it does can be attributed.",
+      "see_also": [
+        "Agent registry",
+        "Agent credential",
+        "Agent card"
+      ]
+    },
+    {
+      "term": "Agent card",
+      "expansion": "",
+      "group": "Agents",
+      "anchor": "agent-card",
+      "url": "https://memroos.com/docs/glossary#agent-card",
+      "definition": "A machine-readable description of an agent — its identity, capabilities, and endpoints — published at a well-known URL so other systems can discover and call it.",
+      "note": "Memroos treats incoming agent cards as untrusted input and validates URL policy, payload size, required fields, and registration authorization before accepting one.",
+      "see_also": [
+        "A2A",
+        "Agent registry",
+        "Fail-closed"
+      ]
+    },
+    {
+      "term": "Agent Context Bus",
+      "expansion": "",
+      "group": "Agents",
+      "anchor": "agent-context-bus",
+      "url": "https://memroos.com/docs/glossary#agent-context-bus",
+      "definition": "A durable inbox and reply surface for registered agents, with acknowledgements, bounded waits, and context-sync receipts.",
+      "note": "Delegated access across the bus is fail-closed: absent an explicit policy allowing it, the request is refused rather than permitted.",
+      "see_also": [
+        "Fail-closed",
+        "Delegation",
+        "Agent"
+      ]
+    },
+    {
+      "term": "Agent credential",
+      "expansion": "",
+      "group": "Agents",
+      "anchor": "agent-credential",
+      "url": "https://memroos.com/docs/glossary#agent-credential",
+      "definition": "Also called: bearer key, agent key",
+      "note": "A per-agent bearer token minted by the registry, required on agent write and reporting endpoints.",
+      "see_also": [
+        "Agent registry",
+        "Operator API key",
+        "Audit trail"
+      ]
+    },
+    {
+      "term": "Agent harness",
+      "expansion": "",
+      "group": "Core",
+      "anchor": "agent-harness",
+      "url": "https://memroos.com/docs/glossary#agent-harness",
+      "definition": "Also called: harness",
+      "note": "The runtime that actually executes an agent: the CLI, framework, or service that holds the model loop and calls tools.",
+      "see_also": [
+        "Harness layer",
+        "Memroos"
+      ]
+    },
+    {
+      "term": "Agent registry",
+      "expansion": "",
+      "group": "Agents",
+      "anchor": "agent-registry",
+      "url": "https://memroos.com/docs/glossary#agent-registry",
+      "definition": "The single canonical roster of every agent in a workspace, covering local, REST, UI, and A2A agents.",
+      "note": "Registry writes are gated: outside local loopback they require an operator key, and each registered agent gets its own bearer credential rather than sharing one.",
+      "see_also": [
+        "Agent",
+        "Agent credential",
+        "Operator API key"
+      ]
+    },
+    {
+      "term": "APO",
+      "expansion": "Agent Performance Optimizer",
+      "group": "Governance",
+      "anchor": "apo",
+      "url": "https://memroos.com/docs/glossary#apo",
+      "definition": "A self-learning loop that analyzes agent failures and usage patterns on a schedule, then proposes specific edits to skill files for an operator to review.",
+      "note": "APO proposes; it does not apply. Approved proposals are queued for a worker CLI to implement, and both accepted and dismissed proposals are kept for audit history.",
+      "see_also": [
+        "Proposal",
+        "SEAL",
+        "Self-learning loop",
+        "Progressive capability"
+      ]
+    },
+    {
+      "term": "Ask Memmy",
+      "expansion": "",
+      "group": "Core",
+      "anchor": "ask-memmy",
+      "url": "https://memroos.com/docs/glossary#ask-memmy",
+      "definition": "The in-app assistant that answers questions about your workspace from retained memory, knowledge, and the product guide, and links to the sections behind each answer.",
+      "note": "",
+      "see_also": [
+        "Product guide",
+        "Recall"
+      ]
+    },
+    {
+      "term": "Audit trail",
+      "expansion": "",
+      "group": "Governance",
+      "anchor": "audit-trail",
+      "url": "https://memroos.com/docs/glossary#audit-trail",
+      "definition": "Also called: audit lineage",
+      "note": "The immutable decision history of a workspace: every agent action, self-learning proposal, evaluation run, and operator decision.",
+      "see_also": [
+        "Evidence loop",
+        "Erasure tombstone",
+        "Provenance"
+      ]
+    },
+    {
+      "term": "Belief stage",
+      "expansion": "",
+      "group": "Knowledge",
+      "anchor": "belief-stage",
+      "url": "https://memroos.com/docs/glossary#belief-stage",
+      "definition": "How settled a claim is, from unverified through certified to retired. It is what separates something an agent read once from something the company stands behind.",
+      "note": "",
+      "see_also": [
+        "Claim",
+        "Certification"
+      ]
+    },
+    {
+      "term": "Certification",
+      "expansion": "",
+      "group": "Knowledge",
+      "anchor": "certification",
+      "url": "https://memroos.com/docs/glossary#certification",
+      "definition": "A person&#x27;s explicit approval that a concept definition is correct, which promotes it from draft to authoritative.",
+      "note": "Concepts can also be rejected or merged, and coverage can be checked for gaps.",
+      "see_also": [
+        "Concept",
+        "Belief stage",
+        "Operator"
+      ]
+    },
+    {
+      "term": "Checkpoint",
+      "expansion": "",
+      "group": "Orchestration",
+      "anchor": "checkpoint",
+      "url": "https://memroos.com/docs/glossary#checkpoint",
+      "definition": "A saved point in a long-running agent run that makes pause, inspect, edit, resume, retry, and rollback possible.",
+      "note": "",
+      "see_also": [
+        "Rollback",
+        "Replay",
+        "HIL"
+      ]
+    },
+    {
+      "term": "Claim",
+      "expansion": "",
+      "group": "Knowledge",
+      "anchor": "claim",
+      "url": "https://memroos.com/docs/glossary#claim",
+      "definition": "A statement about the world that may carry a belief stage, rather than being treated as settled fact.",
+      "note": "",
+      "see_also": [
+        "Belief stage",
+        "Concept",
+        "Decision record"
+      ]
+    },
+    {
+      "term": "Collection",
+      "expansion": "",
+      "group": "Knowledge",
+      "anchor": "collection",
+      "url": "https://memroos.com/docs/glossary#collection",
+      "definition": "A configured folder of knowledge files that Memroos indexes and reports health for, such as meeting recordings or project documents.",
+      "note": "",
+      "see_also": [
+        "Knowledge file",
+        "Stale collection",
+        "Thin collection",
+        "Freshness window"
+      ]
+    },
+    {
+      "term": "Concept",
+      "expansion": "",
+      "group": "Knowledge",
+      "anchor": "concept",
+      "url": "https://memroos.com/docs/glossary#concept",
+      "definition": "Also called: concept card",
+      "note": "A definition of what your company means by a particular term, with its aliases, owner, and the evidence the definition was drawn from.",
+      "see_also": [
+        "Certification",
+        "Claim",
+        "Entity"
+      ]
+    },
+    {
+      "term": "Connector plane",
+      "expansion": "",
+      "group": "Protocols",
+      "anchor": "connector-plane",
+      "url": "https://memroos.com/docs/glossary#connector-plane",
+      "definition": "The scheduling and credential layer that handles third-party integrations, keeping provider tokens out of agent code.",
+      "note": "Integration configuration references credentials by name rather than embedding their values, and rejects inline secrets.",
+      "see_also": [
+        "Integration",
+        "Fail-closed"
+      ]
+    },
+    {
+      "term": "Consolidated insight",
+      "expansion": "",
+      "group": "Memory",
+      "anchor": "consolidated-insight",
+      "url": "https://memroos.com/docs/glossary#consolidated-insight",
+      "definition": "A memory derived by combining several earlier records into a single higher-level statement, counted separately from raw memories.",
+      "note": "",
+      "see_also": [
+        "Memory entry",
+        "Self-learning loop"
+      ]
+    },
+    {
+      "term": "Context pack",
+      "expansion": "",
+      "group": "Core",
+      "anchor": "context-pack",
+      "url": "https://memroos.com/docs/glossary#context-pack",
+      "definition": "The permission-aware bundle of memories and sources assembled for an agent before it starts work, so the run begins with relevant material instead of rediscovering it.",
+      "note": "A context pack helps a run start well; it does not certify the result. Review what was attached before sending work, and compare the answer against the sources it cites afterwards. An empty pack is not evidence that your company knows nothing about the topic — check source health first.",
+      "see_also": [
+        "Retrieval",
+        "Recall",
+        "Source readiness",
+        "Dispatch"
+      ]
+    },
+    {
+      "term": "Decision record",
+      "expansion": "",
+      "group": "Knowledge",
+      "anchor": "decision-record",
+      "url": "https://memroos.com/docs/glossary#decision-record",
+      "definition": "An explicit recorded choice with its rationale and the scope it applies to.",
+      "note": "Decision records are among the highest-value things to retain: they are the context new agents most often lack and most expensively rediscover.",
+      "see_also": [
+        "Claim",
+        "Memory entry",
+        "Audit trail"
+      ]
+    },
+    {
+      "term": "Delegation",
+      "expansion": "",
+      "group": "Orchestration",
+      "anchor": "delegation",
+      "url": "https://memroos.com/docs/glossary#delegation",
+      "definition": "Handing a task from one agent to another, including outbound delegation to an external A2A agent.",
+      "note": "Delegated access is fail-closed: without a policy that permits it, the handoff is refused.",
+      "see_also": [
+        "A2A",
+        "Fail-closed",
+        "Agent Context Bus"
+      ]
+    },
+    {
+      "term": "Direct chat",
+      "expansion": "",
+      "group": "Orchestration",
+      "anchor": "direct-chat",
+      "url": "https://memroos.com/docs/glossary#direct-chat",
+      "definition": "A dispatch mode that sends a prompt to one selected agent.",
+      "note": "",
+      "see_also": [
+        "Dispatch",
+        "Group room"
+      ]
+    },
+    {
+      "term": "Dispatch",
+      "expansion": "",
+      "group": "Orchestration",
+      "anchor": "dispatch",
+      "url": "https://memroos.com/docs/glossary#dispatch",
+      "definition": "Sending work to agents with context attached — by direct chat, a group room round, or delegation to a local, REST, or A2A agent.",
+      "note": "Learn more Dispatch",
+      "see_also": [
+        "Direct chat",
+        "Group room",
+        "Engagement",
+        "Context pack"
+      ]
+    },
+    {
+      "term": "Drift guard",
+      "expansion": "",
+      "group": "Governance",
+      "anchor": "drift-guard",
+      "url": "https://memroos.com/docs/glossary#drift-guard",
+      "definition": "A guardrail that halts promotion when evaluation agreement falls below its threshold, stopping a quality regression from shipping automatically.",
+      "note": "",
+      "see_also": [
+        "Eval",
+        "Scoring weight",
+        "Self-learning loop"
+      ]
+    },
+    {
+      "term": "DSAR",
+      "expansion": "Data Subject Access Request",
+      "group": "Governance",
+      "anchor": "dsar",
+      "url": "https://memroos.com/docs/glossary#dsar",
+      "definition": "A request from a person to see or delete the data a workspace holds about them, supported by compliance export and erasure paths.",
+      "note": "",
+      "see_also": [
+        "Erasure tombstone",
+        "Privacy label"
+      ]
+    },
+    {
+      "term": "Embedding",
+      "expansion": "",
+      "group": "Memory",
+      "anchor": "embedding",
+      "url": "https://memroos.com/docs/glossary#embedding",
+      "definition": "The numeric vector representation of a piece of text that makes semantic similarity search possible.",
+      "note": "Embeddings are what vector memory stores and compares; they are not human-readable.",
+      "see_also": [
+        "Vector memory"
+      ]
+    },
+    {
+      "term": "Engagement",
+      "expansion": "",
+      "group": "Orchestration",
+      "anchor": "engagement",
+      "url": "https://memroos.com/docs/glossary#engagement",
+      "definition": "A queued or pushed unit of dispatched work, tracked so its delivery and outcome stay inspectable.",
+      "note": "",
+      "see_also": [
+        "Dispatch",
+        "Task lifecycle"
+      ]
+    },
+    {
+      "term": "Entity",
+      "expansion": "",
+      "group": "Knowledge",
+      "anchor": "entity",
+      "url": "https://memroos.com/docs/glossary#entity",
+      "definition": "A governed resource with an immutable identity — a person, organization, team, agent, project, task, event, or source.",
+      "note": "Entities and their permitted relationships come from the workspace&#x27;s upper ontology, which keeps naming consistent across memory tiers and the graph.",
+      "see_also": [
+        "Relationship path",
+        "Graph memory",
+        "Concept"
+      ]
+    },
+    {
+      "term": "Episodic memory",
+      "expansion": "",
+      "group": "Memory",
+      "anchor": "episodic-memory",
+      "url": "https://memroos.com/docs/glossary#episodic-memory",
+      "definition": "The tier for event-shaped records where timestamp and provenance matter most: operational events, reports, and audit-like memory writes.",
+      "note": "Stored in the workspace&#x27;s own SQLite database rather than an external memory service.",
+      "see_also": [
+        "Memory tier",
+        "Provenance",
+        "Audit trail"
+      ]
+    },
+    {
+      "term": "Erasure tombstone",
+      "expansion": "",
+      "group": "Memory",
+      "anchor": "erasure-tombstone",
+      "url": "https://memroos.com/docs/glossary#erasure-tombstone",
+      "definition": "A durable marker that a specific record was erased, naming the erased entity without retaining its content.",
+      "note": "A tombstone is what lets an audit trail stay honest after a deletion: the history shows that something was removed rather than quietly losing the row.",
+      "see_also": [
+        "DSAR",
+        "Audit trail",
+        "Privacy label"
+      ]
+    },
+    {
+      "term": "Escalation",
+      "expansion": "",
+      "group": "Orchestration",
+      "anchor": "escalation",
+      "url": "https://memroos.com/docs/glossary#escalation",
+      "definition": "An item in the human review queue, with an SLA countdown and an operator resolution flow.",
+      "note": "",
+      "see_also": [
+        "HIL",
+        "Operator"
+      ]
+    },
+    {
+      "term": "Eval",
+      "expansion": "Evaluation run",
+      "group": "Governance",
+      "anchor": "eval",
+      "url": "https://memroos.com/docs/glossary#eval",
+      "definition": "A scored test of agent or memory behaviour, run against defined scorers and weights so changes in quality are measured rather than guessed.",
+      "note": "Learn more Evals",
+      "see_also": [
+        "Drift guard",
+        "Scoring weight",
+        "L3",
+        "Recall quality eval"
+      ]
+    },
+    {
+      "term": "Evidence loop",
+      "expansion": "",
+      "group": "Governance",
+      "anchor": "evidence-loop",
+      "url": "https://memroos.com/docs/glossary#evidence-loop",
+      "definition": "The chain connecting an agent&#x27;s output back to the memories it consumed, sources it read, tools it ran, checks it passed, and risks it left open.",
+      "note": "The point of the loop is that a result can be defended later. An answer with no evidence chain is an assertion, however confident it sounds.",
+      "see_also": [
+        "Provenance",
+        "Audit trail",
+        "Replay"
+      ]
+    },
+    {
+      "term": "Fail-closed",
+      "expansion": "",
+      "group": "Governance",
+      "anchor": "fail-closed",
+      "url": "https://memroos.com/docs/glossary#fail-closed",
+      "definition": "Refusing an operation when policy is missing, unreadable, or ambiguous, rather than allowing it by default.",
+      "note": "The alternative — fail-open — turns a configuration gap into silent unrestricted access, which is exactly the failure mode governance exists to prevent.",
+      "see_also": [
+        "Governance gate",
+        "Delegation",
+        "Agent Context Bus"
+      ]
+    },
+    {
+      "term": "Freshness window",
+      "expansion": "",
+      "group": "Knowledge",
+      "anchor": "freshness-window",
+      "url": "https://memroos.com/docs/glossary#freshness-window",
+      "definition": "The period within which a source is considered current. Outside it, the source is reported as stale and results drawn from it should be marked as such.",
+      "note": "",
+      "see_also": [
+        "Stale collection",
+        "Source readiness"
+      ]
+    },
+    {
+      "term": "Governance gate",
+      "expansion": "",
+      "group": "Governance",
+      "anchor": "governance-gate",
+      "url": "https://memroos.com/docs/glossary#governance-gate",
+      "definition": "An enforced checkpoint where a sensitive operation requires authorization before it proceeds — registry writes, memory reads, destructive actions, and self-learning approvals.",
+      "note": "Learn more Governance model",
+      "see_also": [
+        "Operator API key",
+        "Fail-closed",
+        "HIL"
+      ]
+    },
+    {
+      "term": "Graph memory",
+      "expansion": "",
+      "group": "Memory",
+      "anchor": "graph-memory",
+      "url": "https://memroos.com/docs/glossary#graph-memory",
+      "definition": "The tier for relationships between entities — people, agents, repositories, tasks, services, and their dependencies.",
+      "note": "Use graph memory when the question is how things connect rather than what was said. Backed by mem0 with Neo4j.",
+      "see_also": [
+        "Memory tier",
+        "Relationship path",
+        "Entity"
+      ]
+    },
+    {
+      "term": "Group room",
+      "expansion": "",
+      "group": "Orchestration",
+      "anchor": "group-room",
+      "url": "https://memroos.com/docs/glossary#group-room",
+      "definition": "Also called: standup",
+      "note": "A dispatch mode that asks several selected agents for a standup or conference round, each reporting progress against a stated goal.",
+      "see_also": [
+        "Dispatch",
+        "Direct chat"
+      ]
+    },
+    {
+      "term": "Harness layer",
+      "expansion": "",
+      "group": "Core",
+      "anchor": "harness-layer",
+      "url": "https://memroos.com/docs/glossary#harness-layer",
+      "definition": "Also called: control plane",
+      "note": "The shared layer around your agent harnesses that holds memory, permissions, dispatch, evaluations, and audit — the parts that should outlive any one framework choice.",
+      "see_also": [
+        "Agent harness",
+        "Governance gate"
+      ]
+    },
+    {
+      "term": "Heartbeat",
+      "expansion": "",
+      "group": "Agents",
+      "anchor": "heartbeat",
+      "url": "https://memroos.com/docs/glossary#heartbeat",
+      "definition": "A periodic liveness report from an agent, letting the workspace show which agents are actually running.",
+      "note": "",
+      "see_also": [
+        "REST shim",
+        "NOC"
+      ]
+    },
+    {
+      "term": "HIL",
+      "expansion": "Human-in-the-loop",
+      "group": "Orchestration",
+      "anchor": "hil",
+      "url": "https://memroos.com/docs/glossary#hil",
+      "definition": "A deliberate pause where an agent run stops and waits for a person to inspect, edit, approve, or reject before continuing.",
+      "note": "Memroos lets operators edit paused HIL state rather than only approving or killing a run, so a nearly-right run can be corrected instead of restarted.",
+      "see_also": [
+        "Escalation",
+        "Checkpoint",
+        "Governance gate"
+      ]
+    },
+    {
+      "term": "Integration",
+      "expansion": "",
+      "group": "Protocols",
+      "anchor": "integration",
+      "url": "https://memroos.com/docs/glossary#integration",
+      "definition": "A connected third-party service — mail, calendar, chat, ticketing, or documents — that Memroos ingests from or acts through.",
+      "note": "",
+      "see_also": [
+        "Connector plane",
+        "Collection"
+      ]
+    },
+    {
+      "term": "Knowledge file",
+      "expansion": "",
+      "group": "Knowledge",
+      "anchor": "knowledge-file",
+      "url": "https://memroos.com/docs/glossary#knowledge-file",
+      "definition": "A source document in a configured collection — the original material agents read, as opposed to a memory derived from it.",
+      "note": "Memroos keeps source knowledge and retained memory separate on purpose. Knowledge files are counted from collections; memory entries live in the memory tiers.",
+      "see_also": [
+        "Collection",
+        "Memory entry",
+        "Source"
+      ]
+    },
+    {
+      "term": "L3",
+      "expansion": "",
+      "group": "Governance",
+      "anchor": "l3",
+      "url": "https://memroos.com/docs/glossary#l3",
+      "definition": "The business-outcome scoring layer of an evaluation run, above the lower layers that score mechanical correctness.",
+      "note": "When L3 scorers are unavailable, the score reports as not-applicable rather than zero — a missing measurement is not the same as a bad outcome, and conflating them would make the trend line lie.",
+      "see_also": [
+        "Eval",
+        "Scoring weight"
+      ]
+    },
+    {
+      "term": "MCP",
+      "expansion": "Model Context Protocol",
+      "group": "Protocols",
+      "anchor": "mcp",
+      "url": "https://memroos.com/docs/glossary#mcp",
+      "definition": "The protocol Memroos exposes memory, knowledge, and skills through, so an agent reaches one governed context surface instead of wiring direct tool access per agent.",
+      "note": "Learn more MCP",
+      "see_also": [
+        "Tool catalog",
+        "Tool",
+        "A2A"
+      ]
+    },
+    {
+      "term": "Memory detail",
+      "expansion": "",
+      "group": "Memory",
+      "anchor": "memory-detail",
+      "url": "https://memroos.com/docs/glossary#memory-detail",
+      "definition": "The workspace setting that controls how selective automatic memory saving is — how much of ordinary activity is retained without being asked for.",
+      "note": "",
+      "see_also": [
+        "Memory entry",
+        "Privacy label"
+      ]
+    },
+    {
+      "term": "Memory entry",
+      "expansion": "",
+      "group": "Memory",
+      "anchor": "memory-entry",
+      "url": "https://memroos.com/docs/glossary#memory-entry",
+      "definition": "Also called: memory record",
+      "note": "A retained, governed record of something that happened or was learned — a decision, an outcome, a fact, or an event — stored so later agent runs can recall it.",
+      "see_also": [
+        "Memory tier",
+        "Knowledge file",
+        "Episodic memory"
+      ]
+    },
+    {
+      "term": "Memory health",
+      "expansion": "",
+      "group": "Memory",
+      "anchor": "memory-health",
+      "url": "https://memroos.com/docs/glossary#memory-health",
+      "definition": "The operational read on whether memory is being written, consumed, and kept current — including undigested work and per-category counts.",
+      "note": "Counts are split by source-backed category: vector memories, ingested messages, consolidated insights, episodic writes, graph facts, and knowledge files.",
+      "see_also": [
+        "Undigested work",
+        "NOC"
+      ]
+    },
+    {
+      "term": "Memory tier",
+      "expansion": "",
+      "group": "Memory",
+      "anchor": "memory-tier",
+      "url": "https://memroos.com/docs/glossary#memory-tier",
+      "definition": "Also called: tier",
+      "note": "Which backend a memory is written to and recalled from. Memroos has three: vector, graph, and episodic.",
+      "see_also": [
+        "Vector memory",
+        "Graph memory",
+        "Episodic memory",
+        "Tier routing"
+      ]
+    },
+    {
+      "term": "Memroos",
+      "expansion": "",
+      "group": "Core",
+      "anchor": "memroos",
+      "url": "https://memroos.com/docs/glossary#memroos",
+      "definition": "A company-owned memory and governance layer for agent harnesses. It keeps context, permissions, dispatch, evaluations, and proof outside any single model vendor or agent framework.",
+      "note": "Memroos does not replace the agent frameworks you already run. It sits beside them and owns the parts you do not want duplicated per framework or locked to a vendor. Package names, filesystem paths, and environment variables use the lowercase `memroos` identifier; the product name is Memroos.",
+      "see_also": [
+        "Agent harness",
+        "Harness layer",
+        "Operator"
+      ]
+    },
+    {
+      "term": "Model utility",
+      "expansion": "",
+      "group": "Operations",
+      "anchor": "model-utility",
+      "url": "https://memroos.com/docs/glossary#model-utility",
+      "definition": "How much useful work a given model is producing relative to what it costs, used to decide where to route work.",
+      "note": "",
+      "see_also": [
+        "Token ledger",
+        "NOC"
+      ]
+    },
+    {
+      "term": "NOC",
+      "expansion": "Network Operations Center",
+      "group": "Operations",
+      "anchor": "noc",
+      "url": "https://memroos.com/docs/glossary#noc",
+      "definition": "The operations console — the first screen — showing memory consumption, undigested work, agent workload, model utility, governance state, savings, and waste together.",
+      "note": "",
+      "see_also": [
+        "Memory health",
+        "Model utility",
+        "Token ledger"
+      ]
+    },
+    {
+      "term": "Operator",
+      "expansion": "",
+      "group": "Core",
+      "anchor": "operator",
+      "url": "https://memroos.com/docs/glossary#operator",
+      "definition": "The human accountable for a Memroos workspace. Operators approve registry writes, resolve escalations, certify concepts, and accept or dismiss self-learning proposals.",
+      "note": "Operator authority is enforced by credentials, not convention: sensitive routes require an operator key, and memory reads are gated because they can expose sensitive context.",
+      "see_also": [
+        "Operator API key",
+        "Governance gate",
+        "Escalation"
+      ]
+    },
+    {
+      "term": "Operator API key",
+      "expansion": "",
+      "group": "Governance",
+      "anchor": "operator-api-key",
+      "url": "https://memroos.com/docs/glossary#operator-api-key",
+      "definition": "The workspace-level credential required for operator-authority routes, including registry writes from outside local loopback and memory reads.",
+      "note": "Distinct from a per-agent credential: an operator key carries human authority, an agent credential carries one agent&#x27;s identity.",
+      "see_also": [
+        "Agent credential",
+        "Governance gate",
+        "Operator"
+      ]
+    },
+    {
+      "term": "Playbook",
+      "expansion": "",
+      "group": "Agents",
+      "anchor": "playbook",
+      "url": "https://memroos.com/docs/glossary#playbook",
+      "definition": "A durable, governed sequence of work assembled from skills, used for repeated multi-step operations.",
+      "note": "",
+      "see_also": [
+        "Skill",
+        "Skill promotion"
+      ]
+    },
+    {
+      "term": "Privacy label",
+      "expansion": "",
+      "group": "Memory",
+      "anchor": "privacy-label",
+      "url": "https://memroos.com/docs/glossary#privacy-label",
+      "definition": "The sensitivity classification attached to a stored record, used alongside retention and prune-safety metadata to decide what may be kept, moved, or deleted.",
+      "note": "",
+      "see_also": [
+        "Prune safety",
+        "Erasure tombstone",
+        "DSAR"
+      ]
+    },
+    {
+      "term": "Product guide",
+      "expansion": "",
+      "group": "Core",
+      "anchor": "product-guide",
+      "url": "https://memroos.com/docs/glossary#product-guide",
+      "definition": "The in-app help set that describes the running version of the app. Ask Memmy cites these same guides when it answers a how-to question.",
+      "note": "The product guide documents the app you are signed in to, including which features your role and connected services actually expose. These public docs describe the product generally.",
+      "see_also": [
+        "Ask Memmy"
+      ]
+    },
+    {
+      "term": "Progressive capability",
+      "expansion": "",
+      "group": "Core",
+      "anchor": "progressive-capability",
+      "url": "https://memroos.com/docs/glossary#progressive-capability",
+      "definition": "An optional specialized system that Memroos can catalog, report on, and recommend without making it a required dependency of every install.",
+      "note": "Capabilities are declared in configuration and surfaced in the tool catalog so agents can load them on demand. GitNexus (code graph and impact analysis) and Agent Lightning/APO (human-gated self-learning) are the currently bundled examples.",
+      "see_also": [
+        "APO",
+        "Tool catalog"
+      ]
+    },
+    {
+      "term": "Proposal",
+      "expansion": "",
+      "group": "Governance",
+      "anchor": "proposal",
+      "url": "https://memroos.com/docs/glossary#proposal",
+      "definition": "A specific suggested change to a skill file, generated from observed failures or usage patterns, awaiting operator review.",
+      "note": "Pending proposals await a decision; archived proposals have been accepted or dismissed and are retained so you can trace which optimizations were applied and when.",
+      "see_also": [
+        "APO",
+        "SEAL",
+        "Skill promotion"
+      ]
+    },
+    {
+      "term": "Provenance",
+      "expansion": "",
+      "group": "Core",
+      "anchor": "provenance",
+      "url": "https://memroos.com/docs/glossary#provenance",
+      "definition": "The immutable record of where a piece of information came from and what evidence binds it there.",
+      "note": "Provenance is why an answer can be re-checked later. It is the difference between an agent asserting something and an agent showing you the source it read.",
+      "see_also": [
+        "Evidence loop",
+        "Source",
+        "Audit trail"
+      ]
+    },
+    {
+      "term": "Prune safety",
+      "expansion": "",
+      "group": "Memory",
+      "anchor": "prune-safety",
+      "url": "https://memroos.com/docs/glossary#prune-safety",
+      "definition": "Whether a local store can be safely reduced or cleared, recorded per store along with permanence, size, retention, and cloud target.",
+      "note": "",
+      "see_also": [
+        "Privacy label"
+      ]
+    },
+    {
+      "term": "Read path",
+      "expansion": "",
+      "group": "Memory",
+      "anchor": "read-path",
+      "url": "https://memroos.com/docs/glossary#read-path",
+      "definition": "The route a recall request takes across the memory tiers, including the authorization checks that run before any content is returned.",
+      "note": "Memory reads require operator authorization because recall can surface sensitive context that the requester may not be entitled to.",
+      "see_also": [
+        "Recall",
+        "Retrieval",
+        "Governance gate"
+      ]
+    },
+    {
+      "term": "Recall",
+      "expansion": "",
+      "group": "Memory",
+      "anchor": "recall",
+      "url": "https://memroos.com/docs/glossary#recall",
+      "definition": "Retrieving relevant memory for a question or task. Memroos searches vector, graph, and episodic memory together and labels each result with its tier.",
+      "note": "",
+      "see_also": [
+        "Retrieval",
+        "Memory tier",
+        "Retrieval journey"
+      ]
+    },
+    {
+      "term": "Recall quality eval",
+      "expansion": "",
+      "group": "Governance",
+      "anchor": "recall-quality-eval",
+      "url": "https://memroos.com/docs/glossary#recall-quality-eval",
+      "definition": "An evaluation aimed specifically at whether retrieval surfaced the right memory for a question.",
+      "note": "",
+      "see_also": [
+        "Eval",
+        "Retrieval journey",
+        "Recall"
+      ]
+    },
+    {
+      "term": "Relationship path",
+      "expansion": "",
+      "group": "Knowledge",
+      "anchor": "relationship-path",
+      "url": "https://memroos.com/docs/glossary#relationship-path",
+      "definition": "A governed multi-hop connection between entities in the graph, such as the chain from a person to a team to a project.",
+      "note": "",
+      "see_also": [
+        "Entity",
+        "Graph memory"
+      ]
+    },
+    {
+      "term": "Replay",
+      "expansion": "",
+      "group": "Orchestration",
+      "anchor": "replay",
+      "url": "https://memroos.com/docs/glossary#replay",
+      "definition": "Re-running a recorded agent run from its captured inputs to see how it reached its result.",
+      "note": "",
+      "see_also": [
+        "Rollback",
+        "Checkpoint",
+        "Evidence loop"
+      ]
+    },
+    {
+      "term": "REST shim",
+      "expansion": "",
+      "group": "Protocols",
+      "anchor": "rest-shim",
+      "url": "https://memroos.com/docs/glossary#rest-shim",
+      "definition": "The simpler REST surface for agents that do not speak A2A yet, covering heartbeats, memory writes, skill outcomes, and registry visibility.",
+      "note": "The shim is an on-ramp, not a lesser tier: register over REST now, upgrade to A2A when the framework supports it, without re-registering the agent.",
+      "see_also": [
+        "A2A",
+        "Heartbeat",
+        "Agent registry"
+      ]
+    },
+    {
+      "term": "Retrieval",
+      "expansion": "",
+      "group": "Memory",
+      "anchor": "retrieval",
+      "url": "https://memroos.com/docs/glossary#retrieval",
+      "definition": "The broader process of gathering memory and source material and assembling it into a context pack for a run.",
+      "note": "Learn more Retrieval and context packs",
+      "see_also": [
+        "Context pack",
+        "Recall",
+        "Retrieval journey"
+      ]
+    },
+    {
+      "term": "Retrieval journey",
+      "expansion": "",
+      "group": "Memory",
+      "anchor": "retrieval-journey",
+      "url": "https://memroos.com/docs/glossary#retrieval-journey",
+      "definition": "The per-result explanation of why each candidate memory was used, withheld, or never selected for a context pack.",
+      "note": "This is the debugging surface for recall quality. When an agent misses context you expected it to have, the journey shows whether the memory was absent, filtered, or ranked out.",
+      "see_also": [
+        "Retrieval",
+        "Recall",
+        "Recall quality eval"
+      ]
+    },
+    {
+      "term": "Rollback",
+      "expansion": "",
+      "group": "Orchestration",
+      "anchor": "rollback",
+      "url": "https://memroos.com/docs/glossary#rollback",
+      "definition": "Reverting a multi-hop agent run to an earlier checkpoint, with the operator decision recorded in the audit trail.",
+      "note": "",
+      "see_also": [
+        "Checkpoint",
+        "Replay",
+        "Audit trail"
+      ]
+    },
+    {
+      "term": "Scoring weight",
+      "expansion": "",
+      "group": "Governance",
+      "anchor": "scoring-weight",
+      "url": "https://memroos.com/docs/glossary#scoring-weight",
+      "definition": "How much a given scorer contributes to an evaluation&#x27;s overall result, configured per layer.",
+      "note": "",
+      "see_also": [
+        "Eval",
+        "L3"
+      ]
+    },
+    {
+      "term": "SEAL",
+      "expansion": "",
+      "group": "Governance",
+      "anchor": "seal-loop",
+      "url": "https://memroos.com/docs/glossary#seal-loop",
+      "definition": "The self-improvement proposal queue, its approval controls, and its audit trail — where proposed changes to agent behaviour wait for a human decision.",
+      "note": "",
+      "see_also": [
+        "APO",
+        "Proposal",
+        "Self-learning loop"
+      ]
+    },
+    {
+      "term": "Self-learning loop",
+      "expansion": "",
+      "group": "Governance",
+      "anchor": "self-learning-loop",
+      "url": "https://memroos.com/docs/glossary#self-learning-loop",
+      "definition": "The overall cycle in which Memroos observes outcomes, proposes improvements, and — only after human approval — promotes them into durable skills.",
+      "note": "The human gate is the design, not a limitation of it.",
+      "see_also": [
+        "APO",
+        "SEAL",
+        "Drift guard",
+        "Skill promotion"
+      ]
+    },
+    {
+      "term": "Service degradation",
+      "expansion": "",
+      "group": "Operations",
+      "anchor": "service-degradation",
+      "url": "https://memroos.com/docs/glossary#service-degradation",
+      "definition": "A reported state where an optional backing service is unavailable while the workspace keeps running on what remains.",
+      "note": "Optional services degrade rather than fail the app: core console flows continue when a vector store, graph store, or voice service is absent. The header reports how many are degraded.",
+      "see_also": [
+        "Memory tier",
+        "Progressive capability"
+      ]
+    },
+    {
+      "term": "Skill",
+      "expansion": "",
+      "group": "Agents",
+      "anchor": "skill",
+      "url": "https://memroos.com/docs/glossary#skill",
+      "definition": "A reusable, governed procedure an agent can execute — a repeatable piece of work promoted into something durable rather than re-improvised each time.",
+      "note": "Learn more Skills",
+      "see_also": [
+        "Skill contract",
+        "Skill promotion",
+        "Playbook",
+        "Tool"
+      ]
+    },
+    {
+      "term": "Skill contract",
+      "expansion": "",
+      "group": "Agents",
+      "anchor": "skill-contract",
+      "url": "https://memroos.com/docs/glossary#skill-contract",
+      "definition": "Also called: SKILL.md",
+      "note": "The declared interface of a skill — its contract fields — tracked in the governed registry so the same skill behaves consistently across harnesses.",
+      "see_also": [
+        "Skill",
+        "Skill promotion"
+      ]
+    },
+    {
+      "term": "Skill promotion",
+      "expansion": "",
+      "group": "Agents",
+      "anchor": "skill-promotion",
+      "url": "https://memroos.com/docs/glossary#skill-promotion",
+      "definition": "The workflow that takes a discovered or repeated procedure through review, edit, and approval into a governed skill.",
+      "note": "Promotion is operator-gated; discovery alone does not make a skill available.",
+      "see_also": [
+        "Skill",
+        "Governance gate",
+        "Self-learning loop"
+      ]
+    },
+    {
+      "term": "Source",
+      "expansion": "",
+      "group": "Knowledge",
+      "anchor": "source",
+      "url": "https://memroos.com/docs/glossary#source",
+      "definition": "A durable origin artifact such as a document, transcript, or recording that claims and memories can be traced back to.",
+      "note": "",
+      "see_also": [
+        "Provenance",
+        "Knowledge file",
+        "Evidence loop"
+      ]
+    },
+    {
+      "term": "Source readiness",
+      "expansion": "",
+      "group": "Knowledge",
+      "anchor": "source-readiness",
+      "url": "https://memroos.com/docs/glossary#source-readiness",
+      "definition": "Whether a source is actually usable: reported healthy, holding documents where expected, inside its freshness window, and attached to the collection it needs.",
+      "note": "A visible record does not always mean searchable content. A meeting row can exist before its transcript finishes processing. If a source is incomplete, wait or ask its owner to repair it rather than reconstructing it from a nearby summary.",
+      "see_also": [
+        "Freshness window",
+        "Context pack",
+        "Knowledge file"
+      ]
+    },
+    {
+      "term": "SSE",
+      "expansion": "Server-Sent Events",
+      "group": "Protocols",
+      "anchor": "sse",
+      "url": "https://memroos.com/docs/glossary#sse",
+      "definition": "The streaming transport used to push task updates to a client as a run progresses, instead of requiring repeated polling.",
+      "note": "",
+      "see_also": [
+        "Task lifecycle",
+        "A2A"
+      ]
+    },
+    {
+      "term": "Stale collection",
+      "expansion": "",
+      "group": "Knowledge",
+      "anchor": "stale-collection",
+      "url": "https://memroos.com/docs/glossary#stale-collection",
+      "definition": "A collection not updated in 30 or more days, measured by the most recent file modification time sampled across its files.",
+      "note": "Staleness is a warning about confidence, not a failure. Say so explicitly when a run depended on a stale source.",
+      "see_also": [
+        "Collection",
+        "Freshness window",
+        "Source readiness"
+      ]
+    },
+    {
+      "term": "Task lifecycle",
+      "expansion": "",
+      "group": "Orchestration",
+      "anchor": "task-lifecycle",
+      "url": "https://memroos.com/docs/glossary#task-lifecycle",
+      "definition": "The defined states a dispatched task moves through, with streaming updates so a long-running run can be watched rather than polled blindly.",
+      "note": "",
+      "see_also": [
+        "A2A",
+        "SSE",
+        "Engagement"
+      ]
+    },
+    {
+      "term": "Thin collection",
+      "expansion": "",
+      "group": "Knowledge",
+      "anchor": "thin-collection",
+      "url": "https://memroos.com/docs/glossary#thin-collection",
+      "definition": "A collection with fewer than ten files — often too sparse to answer questions reliably.",
+      "note": "A useful target is 50 or more files per collection for dependable retrieval.",
+      "see_also": [
+        "Collection",
+        "Stale collection"
+      ]
+    },
+    {
+      "term": "Tier routing",
+      "expansion": "",
+      "group": "Memory",
+      "anchor": "tier-routing",
+      "url": "https://memroos.com/docs/glossary#tier-routing",
+      "definition": "The decision about which memory tier a write lands in. An agent can set it explicitly with a `tier` field, or let Memroos infer it from the payload.",
+      "note": "Rules of thumb: `vector` for facts to be recalled by meaning, `graph` for relationships between things, `episodic` for events where time and origin are the point.",
+      "see_also": [
+        "Memory tier",
+        "Write path"
+      ]
+    },
+    {
+      "term": "Token ledger",
+      "expansion": "",
+      "group": "Operations",
+      "anchor": "token-ledger",
+      "url": "https://memroos.com/docs/glossary#token-ledger",
+      "definition": "The record of observed model token usage — input, output, and cache reads — across models in a window.",
+      "note": "Cost figures derived from the ledger are estimates built on editable rate assumptions, not billed invoices. Treat them as a planning signal.",
+      "see_also": [
+        "Model utility",
+        "NOC"
+      ]
+    },
+    {
+      "term": "Tool",
+      "expansion": "",
+      "group": "Agents",
+      "anchor": "tool",
+      "url": "https://memroos.com/docs/glossary#tool",
+      "definition": "An invocable capability, API, or MCP surface an agent can call to do something outside the model.",
+      "note": "",
+      "see_also": [
+        "Tool catalog",
+        "MCP",
+        "Skill"
+      ]
+    },
+    {
+      "term": "Tool catalog",
+      "expansion": "",
+      "group": "Agents",
+      "anchor": "tool-catalog",
+      "url": "https://memroos.com/docs/glossary#tool-catalog",
+      "definition": "The progressive discovery surface listing which tools, workspaces, and skills can be loaded on demand instead of being pushed into every agent&#x27;s startup context.",
+      "note": "Loading on demand is a context-budget decision: definitions that sit unused in a prompt still cost tokens on every call.",
+      "see_also": [
+        "Tool",
+        "Progressive capability",
+        "MCP"
+      ]
+    },
+    {
+      "term": "Undigested work",
+      "expansion": "",
+      "group": "Memory",
+      "anchor": "undigested-work",
+      "url": "https://memroos.com/docs/glossary#undigested-work",
+      "definition": "Captured material that has not yet been processed into retrievable memory, so it exists in the workspace but cannot be recalled yet.",
+      "note": "",
+      "see_also": [
+        "Memory health",
+        "Freshness window"
+      ]
+    },
+    {
+      "term": "Vector memory",
+      "expansion": "",
+      "group": "Memory",
+      "anchor": "vector-memory",
+      "url": "https://memroos.com/docs/glossary#vector-memory",
+      "definition": "Also called: semantic memory",
+      "note": "The tier for facts that should be found by meaning rather than exact wording. Best for semantic recall, similar past situations, and fuzzy knowledge.",
+      "see_also": [
+        "Memory tier",
+        "Embedding",
+        "Recall"
+      ]
+    },
+    {
+      "term": "Wiki",
+      "expansion": "",
+      "group": "Knowledge",
+      "anchor": "wiki",
+      "url": "https://memroos.com/docs/glossary#wiki",
+      "definition": "The workspace&#x27;s human-readable digested pages, distinct from both raw knowledge files and machine memory entries.",
+      "note": "",
+      "see_also": [
+        "Knowledge file",
+        "Concept"
+      ]
+    },
+    {
+      "term": "Workflow map",
+      "expansion": "",
+      "group": "Orchestration",
+      "anchor": "workflow-map",
+      "url": "https://memroos.com/docs/glossary#workflow-map",
+      "definition": "Also called: flow",
+      "note": "The visual map of how agents, memory, skills, dispatch paths, and infrastructure connect in a workspace.",
+      "see_also": [
+        "Dispatch",
+        "Agent registry"
+      ]
+    },
+    {
+      "term": "Workspace",
+      "expansion": "",
+      "group": "Core",
+      "anchor": "workspace",
+      "url": "https://memroos.com/docs/glossary#workspace",
+      "definition": "One Memroos installation and the team, agents, memory, knowledge, and audit history scoped to it.",
+      "note": "",
+      "see_also": [
+        "Operator",
+        "Memory entry"
+      ]
+    },
+    {
+      "term": "Write path",
+      "expansion": "",
+      "group": "Memory",
+      "anchor": "write-path",
+      "url": "https://memroos.com/docs/glossary#write-path",
+      "definition": "The sequence a memory write follows: the agent authenticates, Memroos resolves the tier, the tier&#x27;s backend stores the content, and the write is recorded for audit.",
+      "note": "Every write is attributed to the agent credential that made it, which is what makes later audit and erasure possible.",
+      "see_also": [
+        "Tier routing",
+        "Agent credential",
+        "Audit trail"
+      ]
+    }
+  ]
+}
