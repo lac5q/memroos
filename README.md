@@ -25,6 +25,8 @@ npm test
 
 Each package's README lists its exports and commands.
 
+See the [Memroos glossary](glossary.md).
+
 ## License
 
 The MemroOS Source Available License 1.0 (`LICENSE`). In short:
