@@ -2,7 +2,7 @@
 
 Source: https://memroos.com/docs/glossary
 
-93 terms. Staged copy for agents and for the public repo. Not published.
+93 terms.
 
 ## Protocols
 
