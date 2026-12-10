@@ -13,4 +13,4 @@ npm test
 npm run check:build
 ```
 
-License: the MemroOS Source Available License 1.0 (`LICENSE`).
+License: the MemroOS Source Available License 1.1 (`LICENSE`).

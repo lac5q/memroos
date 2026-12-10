@@ -29,13 +29,16 @@ See the [Memroos glossary](glossary.md).
 
 ## License
 
-The MemroOS Source Available License 1.0 (`LICENSE`). In short:
+The MemroOS Source Available License 1.1 (`LICENSE`). In short:
 
 - an eligible small company may use, change and self-host this software for its
   own internal work;
-- offering it, or a service built substantially on it, as a hosted or managed
-  memory service for others needs a separate commercial license;
-- so does use by a larger company.
+- it may also build it into an app for its own customers or end users,
+  including one where each person sees and edits their own memories;
+- offering it to other companies as a hosted memory service or API for them to
+  build on needs a separate commercial license;
+- so does use by a larger company (100 or more people, or US$1M or more in
+  yearly revenue).
 
 The `LICENSE` file is the authoritative text; this summary is not.
 Third-party components and their licenses are listed in

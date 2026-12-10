@@ -45,4 +45,4 @@ The build-state file checks development freshness; it does not prove artifact
 authenticity. The library itself has no build-time filesystem requirement when
 installed as compiled JavaScript.
 
-License: the MemroOS Source Available License 1.0 (`LICENSE`).
+License: the MemroOS Source Available License 1.1 (`LICENSE`).
