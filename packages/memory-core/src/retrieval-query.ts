@@ -1,13 +1,13 @@
 /**
- * RELREC-01 — turn a human utterance into the query retrieval actually needs.
+ * Turn a human utterance into the query retrieval actually needs.
  *
- * Ask Memmy and MCP callers speak in sentences. BM25, ANN, and the local
+ * People and agents ask in sentences. BM25, ANN, and the local
  * reranker were scoring "what did we decide about billing" as six tokens of
  * which five are filler. Content tokens + quoted phrases are what should
  * hit the index.
  *
  * Deterministic and offline. No hosted rewrite. tokenCount() must NOT use
- * this tokenizer — CTXREF-04 pins budget to tokensFor in recall-v2.
+ * this tokenizer: budgets are counted separately.
  */
 
 const STOPWORDS = new Set([

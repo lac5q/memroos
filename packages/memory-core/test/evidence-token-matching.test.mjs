@@ -4,13 +4,13 @@ import { localCrossEncoderScore } from "../dist/ranking.js";
 import { contentTokens, planRetrievalQuery } from "../dist/retrieval-query.js";
 
 test("content tokens and retrieval plans preserve compound identifiers", () => {
-  const query = "v1.2.3 src/worker.ts HOMECHAT-01";
+  const query = "v1.2.3 src/worker.ts REF-01";
 
-  assert.deepEqual(contentTokens(query), ["v1.2.3", "src/worker.ts", "HOMECHAT-01"]);
+  assert.deepEqual(contentTokens(query), ["v1.2.3", "src/worker.ts", "REF-01"]);
   assert.deepEqual(planRetrievalQuery(query), {
     original: query,
     retrievalQuery: query,
-    terms: ["v1.2.3", "src/worker.ts", "HOMECHAT-01"],
+    terms: ["v1.2.3", "src/worker.ts", "REF-01"],
   });
 });
 

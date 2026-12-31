@@ -1,6 +1,6 @@
 {
   "name": "memroos-core",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Deterministic memory primitives and the OpenAI memory tool contract from MemroOS.",
   "license": "SEE LICENSE IN LICENSE",

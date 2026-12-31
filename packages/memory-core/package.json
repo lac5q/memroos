@@ -1,11 +1,11 @@
 {
   "name": "@memroos/memory-core",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "license": "SEE LICENSE IN LICENSE",
   "sideEffects": false,
-  "description": "Deterministic memory policy, scope, ranking, retrieval-query, hashing, and ranking-model identity primitives.",
+  "description": "Deterministic memory policy, scope, ranking, retrieval-query, hashing, ranking-model identity and company concept-card primitives.",
   "engines": {
     "node": ">=22"
   },
@@ -53,6 +53,21 @@
       "types": "./dist/memory-scope.d.ts",
       "import": "./dist/memory-scope.js",
       "default": "./dist/memory-scope.js"
+    },
+    "./concept-card": {
+      "types": "./dist/concept-card.d.ts",
+      "import": "./dist/concept-card.js",
+      "default": "./dist/concept-card.js"
+    },
+    "./concept-question-set": {
+      "types": "./dist/concept-question-set.d.ts",
+      "import": "./dist/concept-question-set.js",
+      "default": "./dist/concept-question-set.js"
+    },
+    "./concept-rules": {
+      "types": "./dist/concept-rules.d.ts",
+      "import": "./dist/concept-rules.js",
+      "default": "./dist/concept-rules.js"
     }
   },
   "scripts": {
