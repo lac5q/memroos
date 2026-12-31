@@ -1,4 +1,4 @@
-MemroOS Source Available License 1.0
+MemroOS Source Available License 1.1
 Copyright (c) 2026 Luis Calderon
 
 1. Scope and acceptance
@@ -34,24 +34,35 @@ control with it. Control means ownership of substantially all assets or power
 to direct management and policies, directly or indirectly.
 
 Internal operations may include using the Software to produce work products
-for customers. That permission does not extend to giving customers or other
-third parties access to the Software's functionality as described in section 3.
+for customers, and running the Software inside a product or service the
+Qualifying Company offers to its own customers or end users as section 3
+allows. That permission does not extend to offering the Software's
+functionality to third parties as a service as described in section 3.
 Use by or for a company that does not meet both thresholds requires a separate
 written commercial license from Licensor.
 
 3. Hosted and managed services
 
+You may use the Software inside a product or service you offer to your own
+customers or end users, including one in which each end user's memories are
+stored, shown to that end user, and edited by that end user, as long as the
+product's main purpose is not to provide memory infrastructure to others. This
+permission is part of the use allowed by section 2 and carries its conditions,
+including the Qualifying Company thresholds.
+
 Without a separate written commercial license from Licensor, you may not use,
-copy, modify, distribute, or make the Software available to provide third
-parties a hosted or managed service that gives them access to a substantial
-part of the Software's memory storage, retrieval, search, knowledge-management,
-or agent-memory functionality.
+copy, modify, distribute, or make the Software available to offer third
+parties a hosted or managed memory, knowledge, or agent-memory service or API
+on which they build or run their own products, where that service gives them
+access to a substantial part of the Software's memory storage, retrieval,
+search, knowledge-management, or agent-memory functionality.
 
 This restriction applies whether the service is paid or free, whether the
 Software is modified or unmodified, and whether access is supplied through a
-user interface, API, integration, reseller, or white-label offering. Rebranding,
-wrapping, or combining the Software with other software does not remove this
-restriction. A Qualifying Company is also subject to this restriction.
+user interface, API, integration, reseller, or white-label offering, under
+your name or Licensor's. Rebranding, wrapping, or combining the Software with
+other software does not remove this restriction. A Qualifying Company is also
+subject to this restriction.
 
 Employees and contractors accessing a deployment solely for the eligible
 company's own internal operations are not third-party service customers for
@@ -111,7 +122,9 @@ are not terminated by this provision.
 8. Earlier releases and other rights
 
 This license does not replace the terms on copies previously received under
-MIT, PolyForm Small Business, or another license. It does not revoke rights
+MIT, PolyForm Small Business, or another license. Version 1.1 differs from
+version 1.0 only in sections 2 and 3, where it allows the end-user products
+described in section 3. It does not revoke rights
 already granted for those copies, or relicense third-party components.
 Availability of an earlier version under other terms does not grant rights in
 new material distributed exclusively under this license.
